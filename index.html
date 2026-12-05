@@ -3,88 +3,410 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Clear AR Services | Independent US Healthcare A/R Recovery</title>
+<title>Clear AR Services | Independent Surgical & Outpatient A/R Analyst</title>
+<meta name="description" content="Independent Surgical & Outpatient A/R Analyst led by Kiran Kumar BC, MSc — plugging into US medical billing companies, RCM teams, and HealthTech/AI builders under signed BAAs and VPN/VDI access.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
   :root {
-    --bg-dark: #070F1E; --bg-card: #0F172A; --accent: #0EA5E9;
-    --text-main: #F8FAFC; --text-muted: #94A3B8; --border-color: rgba(255, 255, 255, 0.08);
+    --bg-dark: #070F1E;
+    --bg-card: #0F172A;
+    --accent: #0EA5E9;
+    --accent-hover: #0284C7;
+    --text-main: #F8FAFC;
+    --text-muted: #94A3B8;
+    --border-color: rgba(255, 255, 255, 0.08);
   }
   * { box-sizing: border-box; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; background: var(--bg-dark); color: var(--text-main); line-height: 1.6; }
-  
-  nav { background: rgba(7, 15, 30, 0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-color); padding: 14px 24px; position: sticky; top: 0; z-index: 1000; }
-  .nav-inner { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
-  .nav-brand { color: #fff; font-weight: 800; font-size: 19px; text-decoration: none; display: flex; align-items: center; gap: 10px; }
-  .nav-brand img { height: 36px; width: auto; border-radius: 6px; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    margin: 0;
+    background: var(--bg-dark);
+    color: var(--text-main);
+    line-height: 1.6;
+  }
 
-  /* Desktop links */
-  .nav-menu { display: flex; align-items: center; gap: 20px; }
-  .nav-links { display: flex; gap: 18px; align-items: center; }
-  .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s; white-space: nowrap; }
-  .nav-links a:hover, .nav-links a.active { color: var(--accent); }
-  
-  .nav-socials { display: flex; gap: 12px; margin-left: 10px; border-left: 1px solid var(--border-color); padding-left: 16px; }
-  .nav-socials a { color: #fff; background: rgba(255,255,255,0.05); width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 13px; }
-
-  .nav-toggle { display: none; background: none; border: none; color: #fff; font-size: 22px; cursor: pointer; padding: 4px 8px; }
-
-  .hero { padding: 80px 20px 60px 20px; text-align: center; background: radial-gradient(circle at center, rgba(14,165,233,0.18) 0%, transparent 70%); }
-  .hero-badge { background: rgba(14, 165, 233, 0.15); color: var(--accent); border: 1px solid rgba(14, 165, 233, 0.3); padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; display: inline-block; margin-bottom: 16px; }
-  .hero h1 { font-size: 44px; font-weight: 800; max-width: 900px; margin: 0 auto 20px auto; letter-spacing: -0.5px; line-height: 1.25; }
-  .hero h1 span { color: var(--accent); }
-  .hero p { font-size: 18px; color: var(--text-muted); max-width: 700px; margin: 0 auto 35px auto; }
-  .hero-btns { display: flex; justify-content: center; gap: 15px; }
-  
-  .btn-primary { background: var(--accent); color: #fff; padding: 15px 30px; border-radius: 10px; font-weight: 700; text-decoration: none; box-shadow: 0 0 20px rgba(14, 165, 233, 0.3); transition: background 0.2s; text-align: center; }
-  .btn-primary:hover { background: #0284C7; }
-  .btn-secondary { background: rgba(255,255,255,0.05); border: 1px solid var(--border-color); color: #fff; padding: 15px 30px; border-radius: 10px; font-weight: 700; text-decoration: none; transition: background 0.2s; text-align: center; }
-  .btn-secondary:hover { background: rgba(255,255,255,0.1); }
-
-  .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
-  
-  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; margin: 60px 0; }
-  .card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 18px; padding: 32px; }
-  .card i { font-size: 28px; color: var(--accent); margin-bottom: 18px; display: block; }
-  .card h3 { font-size: 19px; margin: 0 0 10px 0; color: #fff; }
-  .card p { color: var(--text-muted); font-size: 14px; margin: 0; line-height: 1.5; }
-
-  /* Specialty Spotlight Banner */
-  .specialty-banner {
-    background: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(14, 165, 233, 0.08) 100%);
-    border: 1px solid var(--border-color);
-    border-radius: 20px;
-    padding: 40px;
-    margin: 50px 0;
+  /* 1. Header & Navigation */
+  nav {
+    background: rgba(7, 15, 30, 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+    padding: 14px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+  .nav-inner {
+    max-width: 1180px;
+    margin: 0 auto;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 30px;
+    gap: 16px;
   }
-  .specialty-banner-text h2 { font-size: 24px; color: #fff; margin: 0 0 10px 0; }
-  .specialty-banner-text p { color: var(--text-muted); font-size: 15px; margin: 0 0 15px 0; }
-  .specialty-pills { display: flex; flex-wrap: wrap; gap: 8px; }
-  .pill { background: rgba(255,255,255,0.05); border: 1px solid var(--border-color); color: #fff; font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 15px; }
+  .nav-brand {
+    color: #fff;
+    font-weight: 800;
+    font-size: 18px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+  }
+  .nav-brand img {
+    height: 36px;
+    width: auto;
+    border-radius: 6px;
+  }
 
-  /* Homepage Embedded Calculator */
+  .nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .nav-links {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 500;
+    transition: color 0.2s;
+    white-space: nowrap;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  .btn-nav-cta {
+    background: var(--accent);
+    color: #fff !important;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 0 15px rgba(14, 165, 233, 0.25);
+    transition: background 0.2s;
+  }
+  .btn-nav-cta:hover { background: var(--accent-hover); }
+
+  .nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 22px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  section {
+    scroll-margin-top: 80px;
+  }
+
+  /* 2. Hero Section */
+  .hero {
+    padding: 80px 20px 65px 20px;
+    text-align: center;
+    background: radial-gradient(circle at center, rgba(14, 165, 233, 0.16) 0%, transparent 70%);
+  }
+  .hero-badge {
+    background: rgba(14, 165, 233, 0.15);
+    color: var(--accent);
+    border: 1px solid rgba(14, 165, 233, 0.3);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: inline-block;
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-size: 42px;
+    font-weight: 800;
+    max-width: 920px;
+    margin: 0 auto 20px auto;
+    letter-spacing: -0.5px;
+    line-height: 1.22;
+    color: #fff;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero p.subheadline {
+    font-size: 17.5px;
+    color: var(--text-muted);
+    max-width: 780px;
+    margin: 0 auto 34px auto;
+    line-height: 1.6;
+  }
+  .hero-btns {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 32px;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    padding: 15px 30px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    box-shadow: 0 0 22px rgba(14, 165, 233, 0.3);
+    transition: background 0.2s, transform 0.15s;
+    text-align: center;
+  }
+  .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+  .btn-secondary {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
+    color: #fff;
+    padding: 15px 30px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    transition: background 0.2s;
+    text-align: center;
+  }
+  .btn-secondary:hover { background: rgba(255, 255, 255, 0.1); }
+
+  .trust-strip {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 18px;
+    background: rgba(15, 23, 42, 0.75);
+    border: 1px solid var(--border-color);
+    padding: 12px 22px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #CBD5E1;
+  }
+  .trust-strip span i {
+    color: var(--accent);
+    margin-right: 6px;
+  }
+
+  /* Section Headings */
+  .section-header {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 40px auto;
+  }
+  .section-header h2 {
+    font-size: 30px;
+    font-weight: 800;
+    color: #fff;
+    margin: 0 0 12px 0;
+  }
+  .section-header p {
+    color: var(--text-muted);
+    font-size: 15.5px;
+    margin: 0;
+  }
+
+  /* 3. Three-Card Value Proposition Row */
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin: 40px 0 70px 0;
+  }
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 32px;
+    transition: border-color 0.2s;
+  }
+  .card:hover { border-color: rgba(14, 165, 233, 0.35); }
+  .card i.card-icon {
+    font-size: 26px;
+    color: var(--accent);
+    margin-bottom: 18px;
+    display: block;
+  }
+  .card h3 {
+    font-size: 19px;
+    margin: 0 0 12px 0;
+    color: #fff;
+  }
+  .card p {
+    color: var(--text-muted);
+    font-size: 14.5px;
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  /* 4. Dual-Track Audience Section */
+  .dual-track-section { margin: 70px 0; }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+  .track-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 36px;
+    display: flex;
+    flex-direction: column;
+  }
+  .track-tag {
+    display: inline-block;
+    align-self: flex-start;
+    background: rgba(14, 165, 233, 0.12);
+    color: var(--accent);
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 4px 12px;
+    border-radius: 14px;
+    margin-bottom: 14px;
+  }
+  .track-card h3 {
+    font-size: 22px;
+    color: #fff;
+    margin: 0 0 8px 0;
+    line-height: 1.3;
+  }
+  .track-subtitle {
+    color: #38BDF8;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0 0 22px 0;
+  }
+  .track-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .track-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 14.5px;
+    color: #E2E8F0;
+    line-height: 1.5;
+  }
+  .track-list li i {
+    color: var(--accent);
+    margin-top: 4px;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  /* 5. Specialties Covered Section (7-Card Grid) */
+  .specialties-section { margin: 75px 0; }
+  .specialties-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+  .spec-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 24px 20px;
+    text-align: center;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .spec-card:hover {
+    border-color: rgba(14, 165, 233, 0.4);
+    transform: translateY(-2px);
+  }
+  .spec-card i {
+    font-size: 24px;
+    color: var(--accent);
+    background: rgba(14, 165, 233, 0.1);
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+  }
+  .spec-card h4 {
+    margin: 0;
+    font-size: 15.5px;
+    color: #fff;
+    font-weight: 700;
+  }
+
+  /* 6. Interactive Backlog Cleanup & Capacity Estimator */
   .calc-wrapper {
     background: var(--bg-card);
     border: 1px solid var(--border-color);
     border-radius: 22px;
-    padding: 40px;
-    margin: 50px 0;
+    padding: 42px;
+    margin: 75px 0;
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
   }
-  .calc-header { text-align: center; max-width: 650px; margin: 0 auto 35px auto; }
-  .calc-header h2 { font-size: 28px; margin: 0 0 10px 0; color: #fff; }
-  .calc-header p { color: var(--text-muted); font-size: 15px; margin: 0; }
-  .calc-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; }
-
-  .input-group { margin-bottom: 24px; }
-  .input-label-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-  .input-label-row label { font-size: 14px; font-weight: 600; color: #fff; }
-  .val-display { font-size: 15px; font-weight: 700; color: var(--accent); background: rgba(14, 165, 233, 0.1); padding: 4px 10px; border-radius: 6px; border: 1px solid rgba(14, 165, 233, 0.2); }
-  
+  .calc-header {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 35px auto;
+  }
+  .calc-header h2 {
+    font-size: 28px;
+    margin: 0 0 10px 0;
+    color: #fff;
+  }
+  .calc-header p {
+    color: var(--text-muted);
+    font-size: 15px;
+    margin: 0;
+  }
+  .calc-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .input-group { margin-bottom: 26px; }
+  .input-group:last-child { margin-bottom: 0; }
+  .input-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    gap: 10px;
+  }
+  .input-label-row label {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #fff;
+  }
+  .val-display {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--accent);
+    background: rgba(14, 165, 233, 0.12);
+    padding: 4px 11px;
+    border-radius: 6px;
+    border: 1px solid rgba(14, 165, 233, 0.25);
+    white-space: nowrap;
+  }
   input[type="range"] {
     width: 100%;
     -webkit-appearance: none;
@@ -104,30 +426,65 @@
     box-shadow: 0 0 10px rgba(14, 165, 233, 0.8);
     cursor: pointer;
   }
-  .range-labels { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted); }
+  .range-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
 
   .calc-output-box {
-    background: rgba(7, 15, 30, 0.7);
+    background: rgba(7, 15, 30, 0.75);
     border: 1px solid rgba(14, 165, 233, 0.3);
     border-radius: 18px;
-    padding: 30px 24px;
-    text-align: center;
-    box-shadow: 0 0 30px rgba(14, 165, 233, 0.1);
+    padding: 28px 24px;
+    box-shadow: 0 0 30px rgba(14, 165, 233, 0.08);
   }
-  .leak-tag { color: #F87171; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; display: inline-block; margin-bottom: 8px; }
-  .leak-amount { font-size: 40px; font-weight: 800; color: #38BDF8; line-height: 1.1; margin-bottom: 10px; }
-  .leak-subtext { font-size: 13px; color: var(--text-muted); margin: 0 0 18px 0; line-height: 1.4; }
-  .leak-breakdown {
+  .output-primary {
+    text-align: center;
+    padding-bottom: 18px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border-color);
+  }
+  .output-tag {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: block;
+    margin-bottom: 6px;
+  }
+  .output-weeks {
+    font-size: 40px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.1;
+  }
+  .metrics-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .metric-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid var(--border-color);
     border-radius: 10px;
-    padding: 12px 16px;
-    margin-bottom: 20px;
+    padding: 11px 14px;
+    font-size: 13.5px;
+    color: var(--text-muted);
   }
-  .breakdown-row { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; color: var(--text-muted); }
-  .breakdown-row:last-child { margin-bottom: 0; }
-  .breakdown-row strong { color: #fff; }
-
+  .metric-row strong {
+    color: #38BDF8;
+    font-size: 15px;
+  }
+  .metric-row.highlight strong {
+    color: #4ADE80;
+  }
   .btn-calc-cta {
     display: block;
     width: 100%;
@@ -135,22 +492,238 @@
     color: #fff;
     padding: 15px 18px;
     border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    box-shadow: 0 0 20px rgba(14, 165, 233, 0.3);
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-calc-cta:hover { background: var(--accent-hover); transform: translateY(-1px); }
+  .calc-disclaimer {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin: 14px 0 0 0;
+    line-height: 1.45;
+    text-align: center;
+  }
+
+  /* 7. Engagement Models & Accordion FAQs */
+  .engagement-section { margin: 75px 0; }
+  .engagement-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .engagement-card.featured {
+    border-color: rgba(14, 165, 233, 0.45);
+    background: linear-gradient(180deg, rgba(14, 165, 233, 0.07) 0%, var(--bg-card) 100%);
+  }
+  .eng-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: block;
+  }
+  .engagement-card h3 {
+    font-size: 19px;
+    color: #fff;
+    margin: 0 0 12px 0;
+    line-height: 1.35;
+  }
+  .engagement-card p {
+    color: var(--text-muted);
+    font-size: 14.5px;
+    margin: 0 0 20px 0;
+    line-height: 1.55;
+  }
+  .eng-link {
+    color: var(--accent);
     font-size: 14px;
     font-weight: 700;
     text-decoration: none;
-    box-shadow: 0 0 20px rgba(14, 165, 233, 0.35);
-    transition: background 0.2s, transform 0.15s;
-    line-height: 1.3;
   }
-  .btn-calc-cta:hover { background: #0284C7; transform: translateY(-2px); }
+  .eng-link:hover { text-decoration: underline; }
 
-  footer { background: #040812; border-top: 1px solid var(--border-color); padding: 40px 20px; text-align: center; color: var(--text-muted); margin-top: 60px; }
-  .footer-socials { display: flex; justify-content: center; gap: 14px; margin-bottom: 16px; }
-  .footer-socials a { color: #fff; background: rgba(255,255,255,0.05); width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; }
-  footer p { margin: 0; font-size: 13px; }
+  .faq-container {
+    max-width: 860px;
+    margin: 50px auto 0 auto;
+  }
+  .faq-title {
+    text-align: center;
+    font-size: 24px;
+    color: #fff;
+    margin: 0 0 24px 0;
+  }
+  .faq-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+  .faq-question {
+    width: 100%;
+    background: none;
+    border: none;
+    color: #fff;
+    padding: 20px 24px;
+    text-align: left;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .faq-question i {
+    color: var(--accent);
+    transition: transform 0.25s;
+    flex-shrink: 0;
+  }
+  .faq-item.open .faq-question i {
+    transform: rotate(180deg);
+  }
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+  .faq-item.open .faq-answer {
+    max-height: 260px;
+  }
+  .faq-answer p {
+    margin: 0;
+    padding: 0 24px 20px 24px;
+    color: var(--text-muted);
+    font-size: 14.5px;
+    line-height: 1.6;
+  }
 
-  /* Mobile Responsive */
-  @media (max-width: 768px) {
+  /* 8. Contact / Inquiry Section */
+  .contact-section { margin: 75px 0 80px 0; }
+  .contact-box {
+    max-width: 780px;
+    margin: 0 auto;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 22px;
+    padding: 40px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  .form-group { margin-bottom: 18px; }
+  .form-group.full-width { grid-column: 1 / -1; }
+  .form-group label {
+    display: block;
+    font-weight: 600;
+    font-size: 14px;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 13px 15px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    color: #fff;
+    font-size: 14.5px;
+    font-family: inherit;
+    transition: border-color 0.2s;
+  }
+  .form-group select option {
+    background: var(--bg-card);
+    color: #fff;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  .btn-submit {
+    display: block;
+    width: 100%;
+    background: var(--accent);
+    color: #fff;
+    padding: 16px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(14, 165, 233, 0.3);
+    transition: background 0.2s;
+    margin-top: 6px;
+  }
+  .btn-submit:hover { background: var(--accent-hover); }
+  .direct-fallback {
+    text-align: center;
+    margin: 18px 0 0 0;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+  .direct-fallback a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .direct-fallback a:hover { text-decoration: underline; }
+
+  /* 9. Footer */
+  footer {
+    background: #040812;
+    border-top: 1px solid var(--border-color);
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--text-muted);
+  }
+  .footer-socials {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .footer-socials a {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.05);
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .footer-socials a:hover { background: var(--accent); }
+  footer p {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+  footer p a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  /* Responsive Breakpoints */
+  @media (max-width: 992px) {
     .nav-toggle { display: block; }
     .nav-menu {
       display: none;
@@ -162,38 +735,45 @@
       left: 0;
       padding: 20px 24px;
       border-bottom: 1px solid var(--border-color);
-      gap: 15px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      gap: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
     }
     .nav-menu.open { display: flex; }
-    .nav-links { flex-direction: column; width: 100%; align-items: flex-start; gap: 14px; }
-    .nav-links a { font-size: 17px; width: 100%; padding: 4px 0; }
-    .nav-socials { border-left: none; padding-left: 0; margin-left: 0; padding-top: 12px; border-top: 1px solid var(--border-color); width: 100%; }
+    .nav-links {
+      flex-direction: column;
+      width: 100%;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .nav-links a { font-size: 16px; width: 100%; padding: 4px 0; }
+    .btn-nav-cta { width: 100%; text-align: center; padding: 12px; }
+    .specialties-grid { grid-template-columns: repeat(2, 1fr); }
+  }
 
-    .hero { padding: 45px 16px 35px 16px; }
-    .hero h1 { font-size: 27px; line-height: 1.25; margin-bottom: 14px; }
-    .hero p { font-size: 15px; margin-bottom: 25px; }
-    .hero-btns { flex-direction: column; gap: 12px; }
+  @media (max-width: 768px) {
+    .hero { padding: 50px 16px 45px 16px; }
+    .hero h1 { font-size: 28px; }
+    .hero p.subheadline { font-size: 15.5px; }
+    .hero-btns { flex-direction: column; }
     .btn-primary, .btn-secondary { width: 100%; }
+    .trust-strip { flex-direction: column; text-align: left; width: 100%; }
 
-    .specialty-banner { flex-direction: column; text-align: center; padding: 25px 20px; }
-    .specialty-pills { justify-content: center; }
+    .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    .calc-wrapper { padding: 24px 18px; }
+    .calc-grid { grid-template-columns: 1fr; gap: 26px; }
+    .output-weeks { font-size: 34px; }
 
-    .grid-3 { grid-template-columns: 1fr; margin: 30px 0; gap: 18px; }
-    
-    .calc-wrapper { padding: 22px 16px; margin: 30px 0; }
-    .calc-grid { grid-template-columns: 1fr; gap: 25px; }
-    .leak-amount { font-size: 34px; }
-    .btn-calc-cta { font-size: 13px; padding: 14px; }
+    .form-grid { grid-template-columns: 1fr; gap: 0; }
+    .contact-box { padding: 26px 18px; }
   }
 </style>
 </head>
 <body>
 
-  <!-- Navigation -->
+  <!-- 1. Header & Navigation Bar -->
   <nav>
     <div class="nav-inner">
-      <a href="index.html" class="nav-brand">
+      <a href="#" class="nav-brand">
         <img src="logo.jpeg" alt="Clear AR Services"> Clear AR Services
       </a>
       <button class="nav-toggle" id="menuToggle" aria-label="Toggle Menu">
@@ -201,224 +781,295 @@
       </button>
       <div class="nav-menu" id="navMenu">
         <div class="nav-links">
-          <a href="index.html" class="active">Home</a>
-          <a href="services.html">Services</a>
-          <a href="pricing.html">Pricing & FAQs</a>
-          <a href="calculator.html">Leakage Calculator</a>
-          <a href="contact.html">Contact Us</a>
+          <a href="#who-i-support">Who I Support</a>
+          <a href="#triage-capabilities">Triage &amp; Capabilities</a>
+          <a href="#specialties">Specialties</a>
+          <a href="#backlog-estimator">Backlog Estimator</a>
+          <a href="#engagement-faqs">Engagement &amp; FAQs</a>
+          <a href="#contact">Contact</a>
         </div>
-        <div class="nav-socials">
-          <a href="https://www.linkedin.com/company/123274048/admin/dashboard/" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
-          <a href="https://www.facebook.com/profile.php?id=61593741880144" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
-        </div>
+        <a href="#contact" class="btn-nav-cta">Check Analyst Availability</a>
       </div>
     </div>
   </nav>
 
-  <!-- Hero Section -->
+  <!-- 2. Hero Section -->
   <section class="hero">
     <div class="container">
-      <span class="hero-badge">Zero Upfront Fees • 100% Contingency</span>
-      <h1>Recover Lost Healthcare Revenue From Your <span>90+ Day Aged Claims</span></h1>
-      <p>Independent US healthcare A/R consultancy led by Kiran Kumar BC, MSc. Multi-specialty technical recovery, clinical denial defense, and strict HIPAA compliance.</p>
+      <span class="hero-badge">Dedicated Overflow Capacity • Hourly &amp; Fixed-Bucket Contracts</span>
+      <h1>Clear Stalled <span>90+/120+ Day Surgical &amp; Outpatient A/R Backlogs</span> Without Adding US Payroll</h1>
+      <p class="subheadline">Independent Surgical &amp; Outpatient A/R Analyst led by Kiran Kumar BC, MSc — plugging directly into US medical billing companies, RCM teams, and HealthTech/AI denial builders under signed BAAs and client-controlled VPN/VDI access.</p>
       <div class="hero-btns">
-        <a href="audit.html" class="btn-primary">Apply for Recovery Audit</a>
-        <a href="specialties.html" class="btn-secondary">Choose Your Specialty</a>
+        <a href="#contact" class="btn-primary">Request Analyst Availability</a>
+        <a href="#triage-capabilities" class="btn-secondary">See My 4-Bucket Triage Process</a>
+      </div>
+      <div class="trust-strip">
+        <span><i class="fa-solid fa-check-circle"></i> 4+ Years US Payer A/R</span>
+        <span><i class="fa-solid fa-bolt"></i> ~7 Claims/Hr Throughput</span>
+        <span><i class="fa-solid fa-laptop-medical"></i> 1–5 Day EHR Ramp-Up</span>
+        <span><i class="fa-solid fa-shield-halved"></i> Zero Local PHI Storage</span>
       </div>
     </div>
   </section>
 
-  <!-- Main Container -->
   <div class="container">
 
-    <!-- Value Cards -->
-    <div class="grid-3">
-      <div class="card">
-        <i class="fa-solid fa-microscope"></i>
-        <h3>MSc Clinical Literacy</h3>
-        <p>Complex surgical notes and medical policies are translated into airtight clinical appeals that medical directors cannot casually dismiss.</p>
+    <!-- 3. Three-Card Value Proposition Row -->
+    <section id="triage-capabilities">
+      <div class="section-header">
+        <h2>4-Bucket Aging Triage &amp; Technical Execution</h2>
+        <p>Structured root-cause segmentation across 60, 90, 120+, and write-off-risk buckets so every billed hour targets recoverable dollars.</p>
       </div>
-      <div class="card">
-        <i class="fa-solid fa-user-shield"></i>
-        <h3>Solo-Operator Security</h3>
-        <p>Zero offshore teams or generic software scripts. Your patient data is handled exclusively by Kiran Kumar BC under a strict BAA and zero data export protocol.</p>
-      </div>
-      <div class="card">
-        <i class="fa-solid fa-handshake-angle"></i>
-        <h3>Win-Win Contingency</h3>
-        <p>Zero upfront retainers. Compensation is strictly performance-based—earned only when your recovered revenue is deposited back into your practice.</p>
-      </div>
-    </div>
-
-    <!-- Targeted Specialties Spotlight -->
-    <div class="specialty-banner">
-      <div class="specialty-banner-text">
-        <h2>Targeted Clinical Specialty Recovery</h2>
-        <p>We solve high-dollar clinical denials across your primary surgical & technical procedures.</p>
-        <div class="specialty-pills">
-          <span class="pill">Ortho & Spine</span>
-          <span class="pill">Dermatology</span>
-          <span class="pill">Plastic Surgery</span>
-          <span class="pill">Cardiology</span>
-          <span class="pill">ENT</span>
+      <div class="grid-3">
+        <div class="card">
+          <i class="fa-solid fa-layer-group card-icon"></i>
+          <h3>Aging Root-Cause Triage</h3>
+          <p>Before working a portal, 60/90/120+ day aging files are segmented to separate collectible NCCI, MUE, and LCD/NCD denials from true contractual write-offs—keeping daily hours focused on recoverable cash.</p>
+        </div>
+        <div class="card">
+          <i class="fa-solid fa-user-lock card-icon"></i>
+          <h3>Solo-Operator VPN/VDI Security</h3>
+          <p>Direct execution by Kiran Kumar BC, MSc—no agencies, no subcontractors. All live A/R work runs exclusively inside your client-controlled VPN or Virtual Desktop (VDI) under a signed BAA with zero local PHI storage.</p>
+        </div>
+        <div class="card">
+          <i class="fa-solid fa-file-contract card-icon"></i>
+          <h3>Predictable Hourly &amp; Bucket Pricing</h3>
+          <p>Transparent $12–$16/hr contracts or fixed-bucket cleanup sprints with zero lock-ins, zero client poaching, and rapid 1–5 day onboarding into your existing PM/EHR.</p>
         </div>
       </div>
-      <a href="specialties.html" class="btn-primary" style="white-space: nowrap;">Explore Specialties &rarr;</a>
-    </div>
+    </section>
 
-    <!-- Embedded Revenue Leakage Calculator -->
-    <div class="calc-wrapper">
-      <div class="calc-header">
-        <h2>Estimate Your Practice Revenue Leakage</h2>
-        <p>Plug in your practice metrics anonymously to estimate annual uncollected revenue lost to write-offs and aging claims.</p>
+    <!-- 4. Dual-Track Audience Section -->
+    <section id="who-i-support" class="dual-track-section">
+      <div class="section-header">
+        <h2>Two Ways I Support US RCM Organizations</h2>
+        <p>Flexible analytical execution tailored to billing operations teams and healthcare AI engineering workflows.</p>
+      </div>
+      <div class="grid-2">
+        <!-- Column A -->
+        <div class="track-card">
+          <span class="track-tag">Track A • Live Queue Execution</span>
+          <h3>For US Medical Billing Companies &amp; RCM Teams (5–40+ Staff)</h3>
+          <p class="track-subtitle">Behind-the-scenes analytical capacity for stalled CMS-1500 &amp; UB-04 queues.</p>
+          <ul class="track-list">
+            <li><i class="fa-solid fa-check"></i> <span>60/90/120+ day aging report breakdown &amp; priority sequencing</span></li>
+            <li><i class="fa-solid fa-check"></i> <span>Complex surgical denial resolution (NCCI bundling edits, MUE unit limits, global surgical periods, modifiers -25, -59, -78, -79, -AS, -80)</span></li>
+            <li><i class="fa-solid fa-check"></i> <span>LCD/NCD medical necessity appeals backed by MSc clinical literacy</span></li>
+            <li><i class="fa-solid fa-check"></i> <span>High-volume outpatient E&amp;M, radiology, eligibility/COB, and timely-filing cleanup across Medicare, Medicaid, BCBS, Aetna &amp; UHC</span></li>
+            <li><i class="fa-solid fa-check"></i> <span>Strict white-label boundary: zero direct contact or competition with your healthcare clients</span></li>
+          </ul>
+        </div>
+
+        <!-- Column B -->
+        <div class="track-card">
+          <span class="track-tag">Track B • De-Identified SME Sprints</span>
+          <h3>For US HealthTech &amp; AI Denial-Management Builders</h3>
+          <p class="track-subtitle">Domain Subject Matter Expert (SME) support on de-identified claim workflows.</p>
+          <ul class="track-list">
+            <li><i class="fa-solid fa-check"></i> <span>Root-cause auditing of de-identified 835/EOB sets and CARC/RARC denial patterns</span></li>
+            <li><i class="fa-solid fa-check"></i> <span>Payer edit mapping (Medicare Status B vs. commercial NCCI rules, MUE caps, LCD criteria)</span></li>
+            <li><i class="fa-solid fa-check"></i> <span>Clinical appeal logic drafting and QA validation of automated claim-scrubbing/appeal outputs</span></li>
+            <li><i class="fa-solid fa-check"></i> <span>Fast contract onboarding with zero live EHR BAA bottlenecks</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Specialties Covered Section -->
+    <section id="specialties" class="specialties-section">
+      <div class="section-header">
+        <h2>Surgical &amp; Outpatient Specialties Supported</h2>
+        <p>Focused procedural and outpatient denial expertise across CMS-1500 and UB-04 billing workflows.</p>
+      </div>
+      <div class="specialties-grid">
+        <div class="spec-card">
+          <i class="fa-solid fa-bone"></i>
+          <h4>Orthopaedics &amp; Spine</h4>
+        </div>
+        <div class="spec-card">
+          <i class="fa-solid fa-microscope"></i>
+          <h4>Dermatology</h4>
+        </div>
+        <div class="spec-card">
+          <i class="fa-solid fa-scalpel"></i>
+          <h4>Plastic Surgery</h4>
+        </div>
+        <div class="spec-card">
+          <i class="fa-solid fa-heart-pulse"></i>
+          <h4>Cardiology</h4>
+        </div>
+        <div class="spec-card">
+          <i class="fa-solid fa-ear-listen"></i>
+          <h4>Otolaryngology (ENT)</h4>
+        </div>
+        <div class="spec-card">
+          <i class="fa-solid fa-stethoscope"></i>
+          <h4>Gastroenterology (GI)</h4>
+        </div>
+        <div class="spec-card">
+          <i class="fa-solid fa-x-ray"></i>
+          <h4>Outpatient Radiology &amp; General E&amp;M</h4>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Interactive Backlog Cleanup & Capacity Estimator -->
+    <section id="backlog-estimator">
+      <div class="calc-wrapper">
+        <div class="calc-header">
+          <h2>90+ Day Backlog Cleanup &amp; Capacity Estimator</h2>
+          <p>Model turnaround timelines, recoverable claim pools, and analytical capacity investment for your stalled A/R queue.</p>
+        </div>
+
+        <div class="calc-grid">
+          <!-- Sliders -->
+          <div class="calc-inputs">
+            <div class="input-group">
+              <div class="input-label-row">
+                <label for="claimsSlider">Stalled 90+/120+ Day Claims in Queue</label>
+                <span class="val-display" id="claimsDisplay">500 Claims</span>
+              </div>
+              <input type="range" id="claimsSlider" min="100" max="2500" step="50" value="500">
+              <div class="range-labels">
+                <span>100 claims</span>
+                <span>2,500 claims</span>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <div class="input-label-row">
+                <label for="claimValueSlider">Average Claim Value ($)</label>
+                <span class="val-display" id="claimValueDisplay">$450</span>
+              </div>
+              <input type="range" id="claimValueSlider" min="150" max="2500" step="25" value="450">
+              <div class="range-labels">
+                <span>$150</span>
+                <span>$2,500</span>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <div class="input-label-row">
+                <label for="hoursSlider">Weekly Analyst Hours Allocated</label>
+                <span class="val-display" id="hoursDisplay">15 hrs/week</span>
+              </div>
+              <input type="range" id="hoursSlider" min="10" max="30" step="1" value="15">
+              <div class="range-labels">
+                <span>10 hrs/week</span>
+                <span>30 hrs/week</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Outputs -->
+          <div class="calc-output-box">
+            <div class="output-primary">
+              <span class="output-tag">Estimated Weeks to Clear Queue</span>
+              <div class="output-weeks" id="weeksResult">5 Weeks</div>
+            </div>
+
+            <div class="metrics-list">
+              <div class="metric-row">
+                <span>Total Stalled Queue Value:</span>
+                <strong id="totalQueueResult">$225,000</strong>
+              </div>
+              <div class="metric-row highlight">
+                <span>Estimated Collectible Pool (50%):</span>
+                <strong id="collectibleResult">$112,500</strong>
+              </div>
+              <div class="metric-row">
+                <span>Estimated Analyst Investment ($14/hr):</span>
+                <strong id="investmentResult">$1,000</strong>
+              </div>
+            </div>
+
+            <a href="#contact" class="btn-calc-cta" id="scopeCtaBtn">Scope This Backlog Cleanup</a>
+            <p class="calc-disclaimer">Estimates use a 7 claims/hour analytical benchmark; actual recovery depends on payer mix, timely filing windows, and chart completeness.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Engagement Models & FAQs Section -->
+    <section id="engagement-faqs" class="engagement-section">
+      <div class="section-header">
+        <h2>Engagement Models &amp; Operational FAQs</h2>
+        <p>Flexible hourly and fixed-scope structures built for US RCM leaders and HealthTech product teams.</p>
       </div>
 
-      <div class="calc-grid">
-        <div class="calc-inputs">
-          <div class="input-group">
-            <div class="input-label-row">
-              <label for="monthlyBilling">Average Monthly Billing</label>
-              <span class="val-display" id="billingDisplay">$250,000</span>
-            </div>
-            <input type="range" id="monthlyBilling" min="25000" max="2000000" step="25000" value="250000">
-            <div class="range-labels">
-              <span>$25k</span>
-              <span>$2M+</span>
-            </div>
+      <div class="grid-3" style="margin-bottom: 50px;">
+        <div class="engagement-card">
+          <div>
+            <span class="eng-badge">Low-Risk Trial</span>
+            <h3>1. Pilot Bucket Audit &amp; Sprint (10–20 Hours)</h3>
+            <p>Test aging triage accuracy, claim notes, and turnaround speed on a live 90+ day queue before scaling hours.</p>
           </div>
+          <a href="#contact" class="eng-link">Request Pilot Slot &rarr;</a>
+        </div>
 
-          <div class="input-group">
-            <div class="input-label-row">
-              <label for="daysInAr">Days in A/R</label>
-              <span class="val-display" id="arDisplay">48 Days</span>
-            </div>
-            <input type="range" id="daysInAr" min="25" max="120" step="1" value="48">
-            <div class="range-labels">
-              <span>25 Days (Healthy)</span>
-              <span>120+ Days (Severe Delay)</span>
-            </div>
+        <div class="engagement-card featured">
+          <div>
+            <span class="eng-badge">Most Popular • RCM Teams</span>
+            <h3>2. Dedicated Weekly A/R Contract ($12–$16/hr)</h3>
+            <p>Ongoing 10–25 hrs/week surgical &amp; outpatient denial production inside your VPN/VDI.</p>
           </div>
+          <a href="#contact" class="eng-link">Check Weekly Bandwidth &rarr;</a>
+        </div>
 
-          <div class="input-group">
-            <div class="input-label-row">
-              <label for="denialRate">Initial Denial Rate</label>
-              <span class="val-display" id="denialDisplay">10%</span>
-            </div>
-            <input type="range" id="denialRate" min="2" max="30" step="0.5" value="10">
-            <div class="range-labels">
-              <span>2%</span>
-              <span>30%</span>
-            </div>
+        <div class="engagement-card">
+          <div>
+            <span class="eng-badge">HealthTech &amp; AI Builders</span>
+            <h3>3. HealthTech / AI SME Retainer or Project</h3>
+            <p>De-identified 835/denial logic review, payer rule mapping, and workflow QA.</p>
+          </div>
+          <a href="#contact" class="eng-link">Scope an SME Sprint &rarr;</a>
+        </div>
+      </div>
+
+      <!-- Accordion FAQs -->
+      <div class="faq-container">
+        <h3 class="faq-title">Frequently Asked Questions</h3>
+
+        <div class="faq-item">
+          <button class="faq-question" type="button">
+            <span>Do you ever contact or solicit our healthcare clients?</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Never. Clear AR Services operates strictly behind the scenes under white-label NDA and BAA protections. I work exclusively for billing companies, RCM organizations, and HealthTech builders and never pitch or solicit provider organizations directly.</p>
           </div>
         </div>
 
-        <div class="calc-output-box">
-          <span class="leak-tag"><i class="fa-solid fa-triangle-exclamation"></i> Estimated Cash Drain</span>
-          <div class="leak-amount" id="leakageResult">$90,000</div>
-          <p class="leak-subtext">Estimated annual collectible revenue written off or unappealed.</p>
-          
-          <div class="leak-breakdown">
-            <div class="breakdown-row">
-              <span>Monthly Drain:</span>
-              <strong id="monthlyLeakResult">$7,500 / mo</strong>
-            </div>
-            <div class="breakdown-row">
-              <span>A/R Risk Level:</span>
-              <strong id="lagMultiplier">Moderate Lag</strong>
-            </div>
+        <div class="faq-item">
+          <button class="faq-question" type="button">
+            <span>How do you connect to our EHR/PM while staying HIPAA compliant?</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>All live A/R work runs exclusively inside your client-controlled VPN or Virtual Desktop Infrastructure (VDI) under a signed Business Associate Agreement (BAA). Zero Protected Health Information (PHI) ever touches, downloads to, or resides on any local machine.</p>
           </div>
-
-          <a href="audit.html" class="btn-calc-cta" id="ctaBtn">
-            Apply to Reclaim Your <span id="ctaValue">$90,000</span>
-          </a>
         </div>
-      </div>
-    </div>
 
-  </div>
+        <div class="faq-item">
+          <button class="faq-question" type="button">
+            <span>What billing platforms and payers have you worked on?</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>I bring 2.5 years of hands-on experience in ImagineSoftware and 1.5 years in Cerner, plus a rapid 1–5 day ramp-up timeline on any new practice management or EHR platform. Daily payer resolution spans Medicare, Medicaid, Blue Cross Blue Shield (BCBS), Aetna, and UnitedHealthcare.</p>
+          </div>
+        </div>
 
-  <!-- Footer -->
-  <footer>
-    <div class="container">
-      <div class="footer-socials">
-        <a href="https://www.linkedin.com/company/123274048/admin/dashboard/" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
-        <a href="https://www.facebook.com/profile.php?id=61593741880144" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
-        <a href="mailto:kiran@cleararservices.com"><i class="fa-solid fa-envelope"></i></a>
-      </div>
-      <p>&copy; 2026 Clear AR Services. Led by Kiran Kumar BC, MSc. All rights reserved.</p>
-    </div>
-  </footer>
+        <div class="faq-item">
+          <button class="faq-question" type="button">
+            <span>Do you perform medical coding or alter clinical documentation?</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>No. My scope is strictly A/R denial auditing, claim reprocessing, and policy-backed clinical appeals based strictly on existing provider documentation. I do not assign original codes from scratch or alter medical records.</p>
+          </div>
+        </div>
 
-  <script>
-    // Responsive Menu Toggle
-    const menuToggle = document.getElementById('menuToggle');
-    const navMenu = document.getElementById('navMenu');
-    const toggleIcon = document.getElementById('toggleIcon');
-
-    menuToggle.addEventListener('click', () => {
-      navMenu.classList.toggle('open');
-      if (navMenu.classList.contains('open')) {
-        toggleIcon.classList.replace('fa-bars', 'fa-xmark');
-      } else {
-        toggleIcon.classList.replace('fa-xmark', 'fa-bars');
-      }
-    });
-
-    // Leakage Calculator Logic
-    const billingInput = document.getElementById('monthlyBilling');
-    const arInput = document.getElementById('daysInAr');
-    const denialInput = document.getElementById('denialRate');
-
-    const billingDisplay = document.getElementById('billingDisplay');
-    const arDisplay = document.getElementById('arDisplay');
-    const denialDisplay = document.getElementById('denialDisplay');
-
-    const leakResult = document.getElementById('leakageResult');
-    const monthlyResult = document.getElementById('monthlyLeakResult');
-    const lagDisplay = document.getElementById('lagMultiplier');
-    const ctaValue = document.getElementById('ctaValue');
-
-    function formatUSD(num) {
-      return '$' + Math.round(num).toLocaleString('en-US');
-    }
-
-    function calculateLeakage() {
-      const billing = parseFloat(billingInput.value);
-      const days = parseFloat(arInput.value);
-      const denialPercent = parseFloat(denialInput.value) / 100;
-
-      billingDisplay.innerText = formatUSD(billing);
-      arDisplay.innerText = days + ' Days';
-      denialDisplay.innerText = denialInput.value + '%';
-
-      let lagFactor = 1.0;
-      let riskLevel = 'Low Risk';
-
-      if (days > 75) {
-        lagFactor = 1.45;
-        riskLevel = 'Critical (>75 Days)';
-      } else if (days > 45) {
-        lagFactor = 1.2;
-        riskLevel = 'Moderate Lag';
-      }
-
-      const monthlyDenied = billing * denialPercent;
-      const monthlyLeak = monthlyDenied * 0.30 * lagFactor;
-      const annualLeak = monthlyLeak * 12;
-
-      const formattedAnnual = formatUSD(annualLeak);
-      leakResult.innerText = formattedAnnual;
-      monthlyResult.innerText = formatUSD(monthlyLeak) + ' / mo';
-      lagDisplay.innerText = riskLevel;
-      ctaValue.innerText = formattedAnnual;
-    }
-
-    billingInput.addEventListener('input', calculateLeakage);
-    arInput.addEventListener('input', calculateLeakage);
-    denialInput.addEventListener('input', calculateLeakage);
-
-    calculateLeakage();
-  </script>
-
-</body>
-</html>
+        <div class="faq-item">
+          <button class="faq-question" type="button">
+            <span>Why hourly or fixed-bucket contracts instead of contingency?</span>
