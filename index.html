@@ -834,7 +834,7 @@
         <div class="card">
           <i class="fa-solid fa-file-contract card-icon"></i>
           <h3>Predictable Hourly &amp; Bucket Pricing</h3>
-          <p>Transparent $12–$16/hr contracts or fixed-bucket cleanup sprints with zero lock-ins, zero client poaching, and rapid 1–5 day onboarding into your existing PM/EHR.</p>
+          <p>Transparent $10–$15/hr contracts or fixed-bucket cleanup sprints with zero lock-ins, zero client poaching, and rapid 1–5 day onboarding into your existing PM/EHR.</p>
         </div>
       </div>
     </section>
@@ -978,8 +978,8 @@
                 <strong id="collectibleResult">$112,500</strong>
               </div>
               <div class="metric-row">
-                <span>Estimated Analyst Investment ($14/hr):</span>
-                <strong id="investmentResult">$1,000</strong>
+                <span>Estimated Analyst Investment ($12.50/hr):</span>
+                <strong id="investmentResult">$893</strong>
               </div>
             </div>
 
@@ -1010,7 +1010,7 @@
         <div class="engagement-card featured">
           <div>
             <span class="eng-badge">Most Popular • RCM Teams</span>
-            <h3>2. Dedicated Weekly A/R Contract ($12–$16/hr)</h3>
+            <h3>2. Dedicated Weekly A/R Contract ($10–$15/hr)</h3>
             <p>Ongoing 10–25 hrs/week surgical &amp; outpatient denial production inside your VPN/VDI.</p>
           </div>
           <a href="#contact" class="eng-link">Check Weekly Bandwidth &rarr;</a>
@@ -1073,3 +1073,180 @@
         <div class="faq-item">
           <button class="faq-question" type="button">
             <span>Why hourly or fixed-bucket contracts instead of contingency?</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Billing teams and HealthTech builders need predictable weekly claim throughput (~7 complex claims/hour), transparent unit economics ($10–$15/hr), and clean accounting without 120-day payout reconciliation friction.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Contact / Inquiry Section -->
+    <section id="contact" class="contact-section">
+      <div class="section-header">
+        <h2>Start a Conversation</h2>
+        <p>Share a quick snapshot of your 90+ day backlog or SME workflow needs—no sales pitch, just a direct operational response within 24 hours.</p>
+      </div>
+
+      <div class="contact-box">
+        <form action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="6269c3ca-f221-46be-914b-99758d4b95a2">
+          <input type="hidden" name="subject" value="New B2B RCM / HealthTech Analyst Inquiry">
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="fullName">Full Name</label>
+              <input type="text" id="fullName" name="Full_Name" placeholder="Jordan Vance" required>
+            </div>
+
+            <div class="form-group">
+              <label for="workEmail">Work Email</label>
+              <input type="email" id="workEmail" name="Work_Email" placeholder="jordan@rcmpartners.com" required>
+            </div>
+
+            <div class="form-group">
+              <label for="companyName">Company Name</label>
+              <input type="text" id="companyName" name="Company_Name" placeholder="Apex Revenue Cycle Group" required>
+            </div>
+
+            <div class="form-group">
+              <label for="orgType">Organization Type</label>
+              <select id="orgType" name="Organization_Type" required>
+                <option value="" disabled selected>Select organization type...</option>
+                <option value="US Medical Billing / RCM Company">US Medical Billing / RCM Company</option>
+                <option value="HealthTech / AI Billing Startup">HealthTech / AI Billing Startup</option>
+                <option value="RCM Staffing / Delivery Partner">RCM Staffing / Delivery Partner</option>
+              </select>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="primaryFocus">Primary Focus</label>
+              <select id="primaryFocus" name="Primary_Focus" required>
+                <option value="" disabled selected>Select primary operational focus...</option>
+                <option value="90+/120+ Day Surgical Backlog">90+/120+ Day Surgical Backlog</option>
+                <option value="General Outpatient / E&M & Radiology Queue">General Outpatient / E&amp;M &amp; Radiology Queue</option>
+                <option value="HealthTech / AI Denial Workflow SME">HealthTech / AI Denial Workflow SME</option>
+              </select>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="briefNote">Brief Note (Optional)</label>
+              <textarea id="briefNote" name="Brief_Note" rows="4" placeholder="Share approximate claim volume, PM/EHR platform, or SME workflow scope..."></textarea>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-submit">Check Analyst Availability</button>
+          <p class="direct-fallback">Or email directly: <a href="mailto:kiran@cleararservices.com">kiran@cleararservices.com</a></p>
+        </form>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- 9. Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-socials">
+        <a href="https://www.linkedin.com/in/kiran-kumar-bc" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="mailto:kiran@cleararservices.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+      <p>&copy; 2026 Clear AR Services. Led by Kiran Kumar BC, MSc — Independent Surgical &amp; Outpatient A/R Analyst. <a href="mailto:kiran@cleararservices.com">kiran@cleararservices.com</a> | <a href="https://www.cleararservices.com">www.cleararservices.com</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile Menu Toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+    const toggleIcon = document.getElementById('toggleIcon');
+
+    menuToggle.addEventListener('click', () => {
+      navMenu.classList.toggle('open');
+      if (navMenu.classList.contains('open')) {
+        toggleIcon.classList.replace('fa-bars', 'fa-xmark');
+      } else {
+        toggleIcon.classList.replace('fa-xmark', 'fa-bars');
+      }
+    });
+
+    // Close mobile menu when clicking a nav link
+    document.querySelectorAll('.nav-menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('open');
+        toggleIcon.classList.replace('fa-xmark', 'fa-bars');
+      });
+    });
+
+    // Interactive Backlog Cleanup & Capacity Estimator
+    const claimsSlider = document.getElementById('claimsSlider');
+    const claimValueSlider = document.getElementById('claimValueSlider');
+    const hoursSlider = document.getElementById('hoursSlider');
+
+    const claimsDisplay = document.getElementById('claimsDisplay');
+    const claimValueDisplay = document.getElementById('claimValueDisplay');
+    const hoursDisplay = document.getElementById('hoursDisplay');
+
+    const weeksResult = document.getElementById('weeksResult');
+    const totalQueueResult = document.getElementById('totalQueueResult');
+    const collectibleResult = document.getElementById('collectibleResult');
+    const investmentResult = document.getElementById('investmentResult');
+    const scopeCtaBtn = document.getElementById('scopeCtaBtn');
+    const briefNote = document.getElementById('briefNote');
+
+    function formatUSD(amount) {
+      return '$' + Math.round(amount).toLocaleString('en-US');
+    }
+
+    function updateEstimator() {
+      const claims = parseInt(claimsSlider.value, 10);
+      const avgClaimValue = parseInt(claimValueSlider.value, 10);
+      const weeklyHours = parseInt(hoursSlider.value, 10);
+
+      claimsDisplay.textContent = claims.toLocaleString('en-US') + ' Claims';
+      claimValueDisplay.textContent = formatUSD(avgClaimValue);
+      hoursDisplay.textContent = weeklyHours + ' hrs/week';
+
+      const weeksToClear = Math.ceil((claims / 7) / weeklyHours);
+      const totalQueueValue = claims * avgClaimValue;
+      const collectiblePool = claims * avgClaimValue * 0.5;
+      const analystInvestment = Math.round((claims / 7) * 12.5);
+
+      weeksResult.textContent = weeksToClear + (weeksToClear === 1 ? ' Week' : ' Weeks');
+      totalQueueResult.textContent = formatUSD(totalQueueValue);
+      collectibleResult.textContent = formatUSD(collectiblePool);
+      investmentResult.textContent = formatUSD(analystInvestment);
+    }
+
+    claimsSlider.addEventListener('input', updateEstimator);
+    claimValueSlider.addEventListener('input', updateEstimator);
+    hoursSlider.addEventListener('input', updateEstimator);
+
+    // Pre-fill contact note when clicking "Scope This Backlog Cleanup"
+    scopeCtaBtn.addEventListener('click', () => {
+      const claims = parseInt(claimsSlider.value, 10).toLocaleString('en-US');
+      const avgVal = formatUSD(parseInt(claimValueSlider.value, 10));
+      const hrs = hoursSlider.value;
+      const weeks = weeksResult.textContent;
+      if (!briefNote.value.trim()) {
+        briefNote.value = `Interested in scoping a ${claims}-claim 90+/120+ day backlog (avg claim value ${avgVal}) at ~${hrs} hrs/week (est. ${weeks} cleanup).`;
+      }
+    });
+
+    updateEstimator();
+
+    // Accordion FAQs
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('open'));
+        if (!isOpen) {
+          item.classList.add('open');
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
