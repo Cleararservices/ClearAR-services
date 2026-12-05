@@ -31,23 +31,28 @@
     background: rgba(7, 15, 30, 0.95);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border-color);
-    padding: 14px 24px;
+    padding: 12px 20px;
     position: sticky;
     top: 0;
     z-index: 1000;
   }
   .nav-inner {
-    max-width: 1180px;
+    max-width: 1260px;
     margin: 0 auto;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 16px;
+    gap: 12px;
+  }
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
   }
   .nav-brand {
     color: #fff;
     font-weight: 800;
-    font-size: 18px;
+    font-size: 17.5px;
     text-decoration: none;
     display: flex;
     align-items: center;
@@ -60,20 +65,52 @@
     border-radius: 6px;
   }
 
+  .nav-socials {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .nav-socials.left-socials {
+    padding-left: 12px;
+    border-left: 1px solid var(--border-color);
+  }
+  .nav-socials.right-socials {
+    padding-right: 4px;
+  }
+  .nav-socials a {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--border-color);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 13px;
+    transition: background 0.2s, border-color 0.2s, transform 0.15s;
+  }
+  .nav-socials a:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+
   .nav-menu {
     display: flex;
     align-items: center;
-    gap: 18px;
+    gap: 14px;
   }
   .nav-links {
     display: flex;
-    gap: 16px;
+    gap: 14px;
     align-items: center;
   }
   .nav-links a {
     color: var(--text-muted);
     text-decoration: none;
-    font-size: 13.5px;
+    font-size: 13px;
     font-weight: 500;
     transition: color 0.2s;
     white-space: nowrap;
@@ -83,9 +120,9 @@
   .btn-nav-cta {
     background: var(--accent);
     color: #fff !important;
-    padding: 9px 16px;
+    padding: 8px 14px;
     border-radius: 8px;
-    font-size: 13.5px;
+    font-size: 13px;
     font-weight: 700;
     text-decoration: none;
     white-space: nowrap;
@@ -723,7 +760,7 @@
   }
 
   /* Responsive Breakpoints */
-  @media (max-width: 992px) {
+  @media (max-width: 1120px) {
     .nav-toggle { display: block; }
     .nav-menu {
       display: none;
@@ -746,11 +783,22 @@
       gap: 14px;
     }
     .nav-links a { font-size: 16px; width: 100%; padding: 4px 0; }
+    .nav-socials.right-socials {
+      width: 100%;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-color);
+      gap: 12px;
+    }
     .btn-nav-cta { width: 100%; text-align: center; padding: 12px; }
     .specialties-grid { grid-template-columns: repeat(2, 1fr); }
   }
 
   @media (max-width: 768px) {
+    .nav-brand { font-size: 16px; gap: 8px; }
+    .nav-brand img { height: 32px; }
+    .nav-socials.left-socials { padding-left: 8px; gap: 6px; }
+    .nav-socials a { width: 30px; height: 30px; font-size: 12px; }
+
     .hero { padding: 50px 16px 45px 16px; }
     .hero h1 { font-size: 28px; }
     .hero p.subheadline { font-size: 15.5px; }
@@ -773,12 +821,26 @@
   <!-- 1. Header & Navigation Bar -->
   <nav>
     <div class="nav-inner">
-      <a href="#" class="nav-brand">
-        <img src="logo.jpeg" alt="Clear AR Services"> Clear AR Services
-      </a>
+      <!-- Left Side: Brand + Clickable LinkedIn & Email -->
+      <div class="nav-left">
+        <a href="#" class="nav-brand">
+          <img src="logo.jpeg" alt="Clear AR Services"> Clear AR Services
+        </a>
+        <div class="nav-socials left-socials">
+          <a href="https://www.linkedin.com/in/kiran-kumar-bc" target="_blank" rel="noopener noreferrer" title="LinkedIn Profile" aria-label="LinkedIn Profile">
+            <i class="fa-brands fa-linkedin-in"></i>
+          </a>
+          <a href="mailto:kiran@cleararservices.com" title="Email kiran@cleararservices.com" aria-label="Email kiran@cleararservices.com">
+            <i class="fa-solid fa-envelope"></i>
+          </a>
+        </div>
+      </div>
+
       <button class="nav-toggle" id="menuToggle" aria-label="Toggle Menu">
         <i class="fa-solid fa-bars" id="toggleIcon"></i>
       </button>
+
+      <!-- Right Side: Navigation Links + Clickable LinkedIn & Email + CTA -->
       <div class="nav-menu" id="navMenu">
         <div class="nav-links">
           <a href="#who-i-support">Who I Support</a>
@@ -787,6 +849,14 @@
           <a href="#backlog-estimator">Backlog Estimator</a>
           <a href="#engagement-faqs">Engagement &amp; FAQs</a>
           <a href="#contact">Contact</a>
+        </div>
+        <div class="nav-socials right-socials">
+          <a href="https://www.linkedin.com/in/kiran-kumar-bc" target="_blank" rel="noopener noreferrer" title="LinkedIn Profile" aria-label="LinkedIn Profile">
+            <i class="fa-brands fa-linkedin-in"></i>
+          </a>
+          <a href="mailto:kiran@cleararservices.com" title="Email kiran@cleararservices.com" aria-label="Email kiran@cleararservices.com">
+            <i class="fa-solid fa-envelope"></i>
+          </a>
         </div>
         <a href="#contact" class="btn-nav-cta">Check Analyst Availability</a>
       </div>
@@ -1148,7 +1218,7 @@
   <footer>
     <div class="container">
       <div class="footer-socials">
-        <a href="https://www.linkedin.com/in/kiran-kumar-bc" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="https://www.linkedin.com/in/kiran-kumar-bc" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
         <a href="mailto:kiran@cleararservices.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
       </div>
       <p>&copy; 2026 Clear AR Services. Led by Kiran Kumar BC, MSc — Independent Surgical &amp; Outpatient A/R Analyst. <a href="mailto:kiran@cleararservices.com">kiran@cleararservices.com</a> | <a href="https://www.cleararservices.com">www.cleararservices.com</a></p>
